@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save the Date | 2027.01.30</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Noto+Serif+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0b1613',      /* 格式高い深みのあるディープフォレストグリーン */
+                            sage: '#1e3029',      /* 上品なセージグリーン */
+                            gold: '#d4b26f',      /* 真鍮・アンティークゴールド */
+                            goldLight: '#f3e1be', /* 明るいゴールド */
+                            cream: '#f9f6f0',     /* 柔らかな絹（シルク）のようなオフホワイト */
+                            overlay: 'rgba(11, 22, 19, 0.95)'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: #0b1613;
+            color: #f9f6f0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .gold-line {
+            background: linear-gradient(to right, transparent, #d4b26f, transparent);
+            height: 1px;
+            width: 100%;
+        }
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1613;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d4b26f;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between overflow-x-hidden selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[150] bg-brand-sage border border-brand-gold px-5 py-3 rounded-xl shadow-2xl opacity-0 translate-y-[-20px] transition-all duration-300 pointer-events-none flex items-center gap-3">
+        <i id="toast-icon" class="fa-solid fa-circle-info text-brand-gold"></i>
+        <span id="toast-text" class="text-xs text-brand-cream font-medium"></span>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="w-full max-w-lg px-4 py-8 md:py-12 flex-grow flex flex-col justify-start items-center">
+        
+        <!-- HEADER SECTION -->
+        <div class="text-center w-full mb-6 fade-in">
+            <p class="font-cinzel text-brand-gold tracking-[0.4em] text-xs font-semibold uppercase mb-2">Save the Date</p>
+            <h1 class="font-cinzel text-4xl md:text-5xl text-brand-cream font-medium tracking-widest mb-3">2027.01.30</h1>
+            <p class="font-serif text-sm tracking-[0.3em] text-brand-gold/90 font-medium">洸也 ＆ 梨々香</p>
+            <div class="gold-line my-5"></div>
+        </div>
+
+        <!-- DISPLAY 1: FORM VIEW WRAPPER -->
+        <div id="form-view-wrapper" class="w-full">
+            <div id="form-view" class="w-full flex flex-col items-center">
+                
+                <!-- INFO CARD -->
+                <div class="w-full bg-brand-sage/40 border border-brand-gold/30 rounded-2xl p-5 md:p-6 mb-6 text-center shadow-2xl fade-in">
+                    <p class="text-[10px] text-brand-gold tracking-[0.25em] font-semibold uppercase mb-2">Wedding Information</p>
+                    <div class="text-2xl font-semibold tracking-widest text-brand-cream mb-4">
+                        2027年1月30日 <span class="text-base font-normal text-brand-gold">(土)</span>
+                    </div>
+                    
+                    <div class="space-y-4 border-t border-brand-gold/20 pt-4 text-left">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-brand-gold/10 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock text-brand-gold text-sm"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-brand-gold font-medium mb-0.5">挙式時間</span>
+                                <span class="text-sm font-semibold text-brand-cream">18:45 挙式開始</span>
+                                <span class="block text-[10px] text-brand-cream/60 mt-0.5 leading-relaxed">※夕刻からの挙式・披露宴となります。お足元に気をつけてお越しください。</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-3 border-t border-brand-gold/10 pt-3">
+                            <div class="w-8 h-8 rounded-full bg-brand-gold/10 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-map-location-dot text-brand-gold text-sm"></i>
+                            </div>
+                            <div class="w-full">
+                                <span class="block text-[10px] text-brand-gold font-medium mb-0.5">式場・会場</span>
+                                <span class="text-sm font-semibold text-brand-cream block">THE GARDEN ORIENTAL OSAKA</span>
+                                <span class="text-[11px] text-brand-cream/70 mt-0.5 block leading-relaxed">
+                                    〒534-0026 大阪府大阪市都島区網島町10-35
+                                </span>
+                                <a href="https://maps.google.com/?q=THE+GARDEN+ORIENTAL+OSAKA" target="_blank" class="inline-flex items-center gap-1 text-[11px] text-brand-gold hover:text-brand-goldLight mt-2 transition">
+                                    <i class="fa-solid fa-location-arrow"></i> Googleマップで開く
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IMPORTANT NOTICE -->
+                <div class="w-full bg-brand-sage/10 border border-brand-gold/15 rounded-xl p-5 mb-6 text-center fade-in">
+                    <p class="text-brand-gold font-semibold text-xs tracking-wider flex items-center justify-center gap-1.5 mb-2.5">
+                        <i class="fa-solid fa-circle-info"></i> 事前のご出欠確認について
+                    </p>
+                    <div class="text-[11px] md:text-xs text-brand-cream/85 text-left leading-relaxed space-y-2">
+                        <p>日頃よりお世話になっている皆様へ、挙式日程が決まりましたので、スケジュール確保のお願いを兼ねてご連絡いたしました。</p>
+                        <p class="text-brand-gold font-medium">※今回は正式な招待状ではなく、式場への大まかな人数報告および、遠方からお越しいただく方のサポートを事前に検討するための【仮の確認】となります。</p>
+                        <p>現時点での目安（ご予定）で結構ですので、誠に恐れ入りますが以下のフォームよりご回答をいただけますと幸いです。後日改めて、正式なご案内（招待状）をお送りいたします。</p>
+                    </div>
+                </div>
+
+                <!-- SURVEY FORM -->
+                <div id="form-container" class="w-full bg-brand-sage/20 border border-brand-gold/30 rounded-xl p-5 md:p-8 fade-in">
+                    <h3 class="text-center font-semibold text-brand-gold tracking-widest text-sm mb-6 pb-2 border-b border-brand-gold/20">事前回答アンケート</h3>
+                    
+                    <form id="rsvp-form" class="space-y-5">
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1.5" for="guest-name">
+                                お名前（フルネーム） <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" id="guest-name" name="name" required placeholder="例：山田 太郎"
+                                   class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1.5" for="guest-kana">
+                                お名前（ふりがな） <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" id="guest-kana" name="kana" required placeholder="例：やまだ たろう"
+                                   class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1.5" for="guest-relationship">
+                                新郎新婦とのご関係 <span class="text-red-400">*</span>
+                            </label>
+                            <select id="guest-relationship" name="relationship" required
+                                    class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                                <option value="" disabled selected>選択してください</option>
+                                <option value="新郎友人">新郎 友人</option>
+                                <option value="新婦友人">新婦 友人</option>
+                                <option value="新郎親族">新郎 親族</option>
+                                <option value="新婦親族">新婦 親族</option>
+                                <option value="新郎職場関係">新郎 会社・仕事関係</option>
+                                <option value="新婦職場関係">新婦 会社・仕事関係</option>
+                                <option value="その他">その他</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <span class="block text-[11px] text-brand-gold font-bold tracking-wider mb-2">
+                                現時点でのご出席予定 <span class="text-red-400">*</span>
+                            </span>
+                            <div class="space-y-2">
+                                <label class="flex items-center gap-3 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="attendance" value="出席予定" required class="accent-brand-gold h-5 w-5">
+                                    <span class="text-xs text-brand-cream font-medium">ご出席（予定）</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="attendance" value="調整中・行きたい" class="accent-brand-gold h-5 w-5">
+                                    <span class="text-xs text-brand-cream font-medium">ご調整中（予定）</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="attendance" value="欠席予定" class="accent-brand-gold h-5 w-5">
+                                    <span class="text-xs text-brand-cream/60">あいにくご欠席（予定）</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1" for="guest-prefecture">
+                                ご在住の都道府県 <span class="text-red-400">*</span>
+                            </label>
+                            <p class="text-[10px] text-brand-cream/40 mb-2 leading-normal">
+                                ※遠方のゲストの皆様へお車代やご宿泊の手配を事前に検討するためご回答をいただいております。
+                            </p>
+                            <select id="guest-prefecture" name="prefecture" required
+                                    class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-sm focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition">
+                                <option value="" disabled selected>選択してください</option>
+                                <optgroup label="関西地域">
+                                    <option value="大阪府">大阪府</option>
+                                    <option value="京都府">京都府</option>
+                                    <option value="兵庫県">兵庫県</option>
+                                    <option value="滋賀県">滋賀県</option>
+                                    <option value="奈良県">奈良県</option>
+                                    <option value="和歌山県">和歌山県</option>
+                                </optgroup>
+                                <optgroup label="その他都道府県">
+                                    <option value="北海道">北海道</option><option value="青森県">青森県</option><option value="岩手県">岩手県</option><option value="宮城県">宮城県</option><option value="秋田県">秋田県</option><option value="山形県">山形県</option><option value="福島県">福島県</option><option value="茨城県">茨城県</option><option value="栃木県">栃木県</option><option value="群馬県">群馬県</option><option value="埼玉県">埼玉県</option><option value="千葉県">千葉県</option><option value="東京都">東京都</option><option value="神奈川県">神奈川県</option><option value="新潟県">新潟県</option><option value="富山県">富山県</option><option value="石川県">石川県</option><option value="福井県">福井県</option><option value="山梨県">山梨県</option><option value="長野県">長野県</option><option value="岐阜県">岐阜県</option><option value="静岡県">静岡県</option><option value="愛知県">愛知県</option><option value="三重県">三重県</option><option value="鳥取県">鳥取県</option><option value="島根県">島根県</option><option value="岡山県">岡山県</option><option value="広島県">広島県</option><option value="山口県">山口県</option><option value="徳島県">徳島県</option><option value="香川県">香川県</option><option value="愛媛県">愛媛県</option><option value="高知県">高知県</option><option value="福岡県">福岡県</option><option value="佐賀県">佐賀県</option><option value="長崎県">長崎県</option><option value="熊本県">熊本県</option><option value="大分県">大分県</option><option value="宮崎県">宮崎県</option><option value="鹿児島県">鹿児島県</option><option value="沖縄県">沖縄県</option>
+                                </optgroup>
+                            </select>
+                        </div>
+
+                        <div>
+                            <span class="block text-[11px] text-brand-gold font-bold tracking-wider mb-2">
+                                お身体に合わない食材（アレルギー）の有無 <span class="text-red-400">*</span>
+                            </span>
+                            <div class="grid grid-cols-2 gap-3 mb-2.5">
+                                <label class="flex items-center justify-center gap-2 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="has_allergy" value="なし" required class="accent-brand-gold h-4 w-4" onchange="toggleAllergyDetail(false)">
+                                    <span class="text-xs text-brand-cream">なし</span>
+                                </label>
+                                <label class="flex items-center justify-center gap-2 p-3 bg-brand-dark/60 border border-brand-gold/15 rounded-lg cursor-pointer hover:border-brand-gold/40 transition">
+                                    <input type="radio" name="has_allergy" value="あり" class="accent-brand-gold h-4 w-4" onchange="toggleAllergyDetail(true)">
+                                    <span class="text-xs text-brand-cream">あり</span>
+                                </label>
+                            </div>
+                            
+                            <div id="allergy-detail-container" class="hidden opacity-0 h-0 overflow-hidden transition-all duration-300">
+                                <label class="block text-[10px] text-brand-gold mb-1" for="allergy-detail">
+                                    該当する食材・アレルギー内容を具体的にご記入ください
+                                </label>
+                                <input type="text" id="allergy-detail" name="allergy_detail" placeholder="例：えび、生卵、小麦（調味料程度なら可 等）"
+                                       class="w-full bg-brand-dark border border-brand-gold/25 rounded-lg py-2.5 px-3 text-brand-cream text-xs placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] text-brand-gold font-bold tracking-wider mb-1" for="guest-message">
+                                メッセージ・新郎新婦へ一言（任意）
+                            </label>
+                            <textarea id="guest-message" name="message" rows="3" placeholder="お祝いのメッセージや、ご質問・ご要望などがございましたらご自由にご記入ください。"
+                                      class="w-full bg-brand-dark border border-brand-gold/20 rounded-lg py-2.5 px-3 text-brand-cream text-sm placeholder-brand-cream/30 focus:outline-none focus:ring-1 focus:ring-brand-gold focus:border-brand-gold transition"></textarea>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="submit" id="submit-btn"
+                                    class="w-full bg-brand-gold hover:bg-brand-goldLight text-brand-dark font-bold text-sm tracking-widest py-4 px-6 rounded-lg transition-all duration-300 shadow-lg flex items-center justify-center gap-2 active:scale-[0.98]">
+                                <span id="btn-text">ご回答を送信する</span>
+                                <i class="fa-solid fa-paper-plane text-xs" id="btn-icon"></i>
+                            </button>
+                            <p class="text-center text-[10px] text-brand-cream/50 mt-3 leading-relaxed">
+                                ※ご予定が確定していない場合でも、現時点の状況でご回答いただけますと幸いです。
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- DISPLAY 2: SUCCESS VIEW WRAPPER -->
+        <div id="success-view-wrapper" class="hidden w-full">
+            <div id="success-view" class="w-full text-center py-10 px-6 bg-brand-sage/40 border border-brand-gold/30 rounded-2xl shadow-2xl fade-in max-w-md mx-auto my-6">
+                <div class="text-5xl text-brand-gold mb-5">
+                    <i class="fa-regular fa-circle-check"></i>
+                </div>
+                <h3 class="text-xl font-bold text-brand-gold tracking-widest mb-4">回答の送信が完了しました</h3>
+                
+                <div class="bg-brand-dark/80 border border-brand-gold/20 px-4 py-3 rounded-lg text-xs text-brand-cream/90 inline-block mb-6 leading-relaxed w-full">
+                    <i class="fa-solid fa-check text-brand-gold"></i> ご回答をお預かりしました（ローカルセーブ完了）。
+                </div>
+
+                <p class="text-xs md:text-sm text-brand-cream/80 leading-relaxed mb-6">
+                    お忙しいなか回答にご協力いただき、誠にありがとうございました。<br>
+                    お送りいただいた内容は大切に確認させていただきます。
+                </p>
+
+                <!-- AI Generated Greeting -->
+                <div id="ai-greeting-box" class="hidden text-left bg-brand-dark/50 border border-brand-gold/15 rounded-xl p-4 mb-6">
+                    <p class="text-[10px] text-brand-gold font-bold tracking-widest uppercase mb-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-amber-300"></i> AI Wedding Coordinator
+                    </p>
+                    <p id="ai-greeting-text" class="text-xs text-brand-cream/90 leading-relaxed italic"></p>
+                </div>
+                
+                <div class="w-full h-[1px] bg-brand-gold/15 my-6"></div>
+                
+                <p class="text-[11px] text-brand-cream/60 leading-relaxed mb-8">
+                    後日正式な招待状をお送りいたしますので、楽しみにお待ちください。
+                </p>
+                
+                <div class="flex flex-col gap-3 items-center">
+                    <button onclick="resetForm()" class="w-full bg-brand-gold text-brand-dark font-bold text-xs py-3 px-6 rounded-lg hover:bg-brand-goldLight transition shadow">
+                        回答画面に戻る / 修正する
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER & HIDDEN ADMIN TRIGGER -->
+    <footer class="w-full max-w-lg px-6 py-8 text-center text-[10px] text-brand-cream/40 flex flex-col items-center gap-4 border-t border-brand-gold/10">
+        <p class="tracking-widest">&copy; 2027 KOYA & RIRIKA. ALL RIGHTS RESERVED.</p>
+        <button onclick="openPasswordModal()" class="w-8 h-8 rounded-full border border-brand-gold/25 text-brand-gold/40 hover:text-brand-gold hover:border-brand-gold/60 transition duration-300 flex items-center justify-center focus:outline-none" title="主催者専用ダッシュボード">
+            <i class="fa-solid fa-leaf"></i>
+        </button>
+    </footer>
+
+    <!-- PASSWORD MODAL FOR ADMIN -->
+    <div id="password-modal" class="hidden fixed inset-0 z-[110] flex items-center justify-center bg-brand-dark/95 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm bg-brand-sage border border-brand-gold/40 rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="closePasswordModal()" class="absolute top-4 right-4 text-brand-cream/50 hover:text-brand-gold transition text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-full border border-brand-gold flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-key text-brand-gold text-lg"></i>
+                </div>
+                <h3 class="text-base font-bold text-brand-gold tracking-widest">主催者認証ログイン</h3>
+                <p class="text-[10px] text-brand-cream/60 mt-1">管理用パスコードを入力してください</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <input type="password" id="admin-passcode" placeholder="合言葉（4桁：2027）"
+                           class="w-full bg-brand-dark border border-brand-gold/30 rounded-lg py-3 px-4 text-center tracking-[0.5em] text-brand-cream font-bold placeholder:tracking-normal focus:outline-none focus:ring-1 focus:ring-brand-gold text-lg">
+                </div>
+                <button onclick="verifyAdminPasscode()" class="w-full bg-brand-gold hover:bg-brand-goldLight text-brand-dark font-bold text-sm tracking-widest py-3 rounded-lg transition active:scale-[0.98]">
+                    ログインする
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- COUPLE'S LOCAL DASHBOARD OVERLAY -->
+    <div id="admin-dashboard" class="hidden fixed inset-0 z-[120] bg-brand-dark overflow-y-auto custom-scrollbar flex flex-col">
+        <header class="sticky top-0 bg-brand-dark/95 backdrop-blur border-b border-brand-gold/20 py-4 px-4 md:px-6 flex items-center justify-between z-10 shadow-lg">
+            <div class="flex items-center gap-2">
+                <span class="text-brand-gold font-cinzel tracking-wider text-xs md:text-sm font-semibold">COUPLE'S ADMIN PANEL</span>
+                <span class="text-[8px] bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-2.5 py-0.5 rounded-full flex items-center gap-1 shrink-0">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span> LOCAL STORAGE MODE
+                </span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="exportToCSV()" class="text-[11px] bg-brand-gold hover:bg-brand-goldLight text-brand-dark font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+                    <i class="fa-solid fa-file-csv"></i> CSVファイルに出力する
+                </button>
+                <button onclick="clearAllData()" class="text-[11px] bg-red-950/40 hover:bg-red-900/60 border border-red-500/30 text-red-300 px-2.5 py-1.5 rounded-lg transition">
+                    全データ削除
+                </button>
+                <button onclick="closeAdminDashboard()" class="text-[11px] bg-brand-sage border border-brand-gold/30 text-brand-cream px-2.5 py-1.5 rounded-lg transition">
+                    閉じる
+                </button>
+            </div>
+        </header>
+
+        <main class="w-full max-w-6xl mx-auto px-4 py-6 flex-grow">
+            
+            <!-- STATS COUNTER DASHBOARD -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6 text-center">
+                <div class="bg-brand-sage/40 border border-brand-gold/30 rounded-xl p-4">
+                    <span class="block text-[10px] text-brand-gold uppercase tracking-wider font-semibold">総回答数</span>
+                    <span id="stat-total" class="text-2xl font-bold font-cinzel text-brand-cream">-</span>
+                </div>
+                <div class="bg-brand-sage/40 border border-brand-gold/30 rounded-xl p-4">
+                    <span class="block text-[10px] text-brand-gold uppercase tracking-wider font-semibold">出席確定</span>
+                    <span id="stat-attend" class="text-2xl font-bold font-cinzel text-emerald-400">-</span>
+                </div>
+                <div class="bg-brand-sage/40 border border-brand-gold/30 rounded-xl p-4">
+                    <span class="block text-[10px] text-brand-gold uppercase tracking-wider font-semibold">保留・調整中</span>
+                    <span id="stat-pending" class="text-2xl font-bold font-cinzel text-amber-400">-</span>
+                </div>
+                <div class="bg-brand-sage/40 border border-brand-gold/30 rounded-xl p-4">
+                    <span class="block text-[10px] text-brand-gold uppercase tracking-wider font-semibold">欠席</span>
+                    <span id="stat-absent" class="text-2xl font-bold font-cinzel text-brand-cream/50">-</span>
+                </div>
+            </div>
+
+            <!-- GUEST LIST TABLE -->
+            <div class="bg-brand-sage/20 border border-brand-gold/20 rounded-xl overflow-hidden shadow-xl mb-6">
+                <div class="px-4 py-3 bg-brand-sage/40 border-b border-brand-gold/20">
+                    <h4 class="text-xs font-bold text-brand-gold tracking-widest uppercase">回答ゲスト一覧（ローカルセーブデータ）</h4>
+                </div>
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-brand-gold/10 bg-brand-dark/40 text-brand-gold font-bold">
+                                <th class="p-3 whitespace-nowrap">送信日時</th>
+                                <th class="p-3 whitespace-nowrap">名前 (かな)</th>
+                                <th class="p-3 whitespace-nowrap">関係</th>
+                                <th class="p-3 whitespace-nowrap">出欠状況</th>
+                                <th class="p-3 whitespace-nowrap">地域</th>
+                                <th class="p-3 whitespace-nowrap">アレルギー</th>
+                                <th class="p-3 max-w-xs">一言メッセージ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guest-table-body" class="divide-y divide-brand-gold/5 text-brand-cream/90">
+                            <!-- JS injections -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- CORE LOGIC JAVASCRIPT -->
+    <script>
+        const STORAGE_KEY = 'wedding_rsvp_responses';
+
+        // --- 1. INTERACTIVE UI EFFECTS ---
+        function showToast(text, iconClass = 'fa-circle-info') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').className = `fa-solid ${iconClass} text-brand-gold`;
+            document.getElementById('toast-text').innerText = text;
+            toast.className = toast.className.replace('opacity-0 translate-y-[-20px]', 'opacity-100 translate-y-0');
+            setTimeout(() => {
+                toast.className = toast.className.replace('opacity-100 translate-y-0', 'opacity-0 translate-y-[-20px]');
+            }, 3500);
+        }
+
+        function toggleAllergyDetail(show) {
+            const container = document.getElementById('allergy-detail-container');
+            const input = document.getElementById('allergy-detail');
+            if (show) {
+                container.classList.remove('hidden');
+                setTimeout(() => {
+                    container.className = "opacity-100 h-auto mt-3 transition-all duration-300";
+                    input.required = true;
+                }, 10);
+            } else {
+                container.className = "opacity-0 h-0 overflow-hidden transition-all duration-300";
+                input.required = false;
+                setTimeout(() => container.classList.add('hidden'), 300);
+            }
+        }
+
+        // --- 2. LOCAL STORAGE FORM WORKER ---
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+
+            // Gather Data
+            const name = document.getElementById('guest-name').value.trim();
+            const kana = document.getElementById('guest-kana').value.trim();
+            const relationship = document.getElementById('guest-relationship').value;
+            const attendance = document.querySelector('input[name="attendance"]:checked').value;
+            const prefecture = document.getElementById('guest-prefecture').value;
+            const hasAllergy = document.querySelector('input[name="has_allergy"]:checked').value;
+            const allergyDetail = document.getElementById('allergy-detail').value.trim() || 'なし';
+            const message = document.getElementById('guest-message').value.trim() || 'なし';
+            const timestamp = new Date().toLocaleString('ja-JP');
+
+            const newResponse = { timestamp, name, kana, relationship, attendance, prefecture, hasAllergy, allergyDetail, message };
+
+            // Save to LocalStorage
+            let currentResponses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            currentResponses.push(newResponse);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentResponses));
+
+            // View Switch
+            document.getElementById('form-view-wrapper').classList.add('hidden');
+            document.getElementById('success-view-wrapper').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Generate Creative Personal Comment
+            const aiBox = document.getElementById('ai-greeting-box');
+            const aiText = document.getElementById('ai-greeting-text');
+            aiBox.classList.remove('hidden');
+            
+            let aiMsg = `「${name}様、ご回答ありがとうございます。`;
+            if(attendance === '出席予定') {
+                aiMsg += `1月30日の夕刻、大阪の美しい庭園 THE GARDEN ORIENTAL OSAKA にてお会いできることを、洸也・梨々香共々、本当に楽しみにしております！暖かく洗練された時間をご用意してお待ちしております。」`;
+            } else if(attendance === '調整中・行きたい') {
+                aiMsg += `ご多忙の折、スケジュールをご調整いただき嬉しく思います。まずは当日ご都合が合いますようコーディネーター一同祈っております。確定されましたら気兼ねなくおふたりにお知らせくださいね。」`;
+            } else {
+                aiMsg += `お忙しいところご予定をお知らせいただき感謝いたします。今回はあいにくご欠席とのことですが、おふたりへのお祝いの想いはしっかりと届いております。今後ともおふたりを温かく見守っていただけますと幸いです。」`;
+            }
+            aiText.innerText = aiMsg;
+        });
+
+        function resetForm() {
+            document.getElementById('rsvp-form').reset();
+            toggleAllergyDetail(false);
+            document.getElementById('success-view-wrapper').classList.add('hidden');
+            document.getElementById('form-view-wrapper').classList.remove('hidden');
+            document.getElementById('submit-btn').disabled = false;
+        }
+
+        // --- 3. ADMIN PANEL SYSTEM ---
+        function openPasswordModal() { document.getElementById('password-modal').classList.remove('hidden'); document.getElementById('admin-passcode').focus(); }
+        function closePasswordModal() { document.getElementById('password-modal').classList.add('hidden'); document.getElementById('admin-passcode').value=''; }
+        function closeAdminDashboard() { document.getElementById('admin-dashboard').classList.add('hidden'); }
+
+        function verifyAdminPasscode() {
+            const pass = document.getElementById('admin-passcode').value;
+            if(pass === '2027') {
+                closePasswordModal();
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                renderAdminData();
+            } else {
+                alert('合言葉が正しくありません。');
+            }
+        }
+
+        function renderAdminData() {
+            const responses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            const tbody = document.getElementById('guest-table-body');
+            
+            if(responses.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-brand-cream/40 italic">まだアンケートの回答データがありません。</td></tr>`;
+                updateStats(0, 0, 0, 0);
+                return;
+            }
+
+            let attend = 0, pending = 0, absent = 0;
+            let rowsHtml = "";
+
+            // タイムスタンプの新しい順に並び替え
+            responses.slice().reverse().forEach(res => {
+                let statusClass = "text-brand-cream";
+                if(res.attendance.includes("出席")) { attend++; statusClass = "text-emerald-400 font-bold"; }
+                else if(res.attendance.includes("調整") || res.attendance.includes("行きたい")) { pending++; statusClass = "text-amber-400 font-bold"; }
+                else if(res.attendance.includes("欠席")) { absent++; statusClass = "text-brand-cream/40"; }
+
+                const allergyDisplay = (res.hasAllergy === 'あり') ? `⚠️ ${res.allergyDetail}` : 'なし';
+
+                rowsHtml += `
+                    <tr class="hover:bg-brand-sage/20 transition">
+                        <td class="p-3 text-brand-cream/40 whitespace-nowrap">${res.timestamp}</td>
+                        <td class="p-3 font-medium">${res.name} <span class="block text-[10px] text-brand-cream/50 mt-0.5">(${res.kana})</span></td>
+                        <td class="p-3 text-brand-cream/70">${res.relationship}</td>
+                        <td class="p-3 ${statusClass}">${res.attendance}</td>
+                        <td class="p-3 text-brand-cream/70">${res.prefecture}</td>
+                        <td class="p-3 text-brand-cream/80 font-serif">${allergyDisplay}</td>
+                        <td class="p-3 max-w-xs break-all text-brand-cream/60 italic leading-normal">${res.message}</td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = rowsHtml;
+            updateStats(responses.length, attend, pending, absent);
+        }
+
+        function updateStats(total, attend, pending, absent) {
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-attend').innerText = attend;
+            document.getElementById('stat-pending').innerText = pending;
+            document.getElementById('stat-absent').innerText = absent;
+        }
+
+        // --- 4. CSV EXPORTER ---
+        function exportToCSV() {
+            const responses = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            if(responses.length === 0) {
+                alert('出力するデータがありません。');
+                return;
+            }
+
+            // CSV Header (Excel対応のためBOMを付与する)
+            let csvContent = "\uFEFF"; 
+            csvContent += "送信日時,お名前,ふりがな,ご関係,出欠状況,都道府県,アレルギー有無,アレルギー詳細,メッセージ\n";
+
+            responses.forEach(res => {
+                const row = [
+                    `"${res.timestamp}"`,
+                    `"${res.name}"`,
+                    `"${res.kana}"`,
+                    `"${res.relationship}"`,
+                    `"${res.attendance}"`,
+                    `"${res.prefecture}"`,
+                    `"${res.hasAllergy}"`,
+                    `"${res.allergyDetail.replace(/"/g, '""')}"`,
+                    `"${res.message.replace(/"/g, '""')}"`
+                ].join(",");
+                csvContent += row + "\n";
+            });
+
+            // Download Trigger
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `wedding_rsvp_guests_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('CSVファイルを書き出しました！', 'fa-file-csv');
+        }
+
+        // --- 5. DATA RESET CONTROLLER ---
+        function clearAllData() {
+            if(confirm('⚠️ 注意：これまでに蓄積されたすべてのゲストの回答データがブラウザから削除されます。本当によろしいですか？（実行前にCSV出力をおすすめします）')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderAdminData();
+                showToast('すべてのデータを初期化しました。', 'fa-trash-can');
+            }
+        }
+    </script>
+</body>
+</html>
